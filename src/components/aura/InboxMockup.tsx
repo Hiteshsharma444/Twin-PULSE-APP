@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import {
   Sparkles,
@@ -104,7 +104,7 @@ export function InboxMockup({
             <span className="w-3 h-3 rounded-full bg-[#28c840] inline-block shadow-sm" />
           </div>
           <span className="text-xs text-white/50 font-medium font-mono">
-            Pulse-Twin Omni — Bed {patient.bedNumber}: {patient.name} ({scores.riskCategory.toUpperCase()} RISK)
+            Bio-TWIN Omni â€” Bed {patient.bedNumber}: {patient.name} ({scores.riskCategory.toUpperCase()} RISK)
           </span>
           <div className="flex items-center gap-2 text-xs font-mono text-cyan-400">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
@@ -403,7 +403,7 @@ export function InboxMockup({
                       <div className="flex items-center gap-2">
                         <Sparkles className="w-4 h-4 text-[#A4F4FD]" />
                         <span className="text-xs font-semibold text-[#A4F4FD]">
-                          Summary by Pulse-Twin AI
+                          Summary by Bio-TWIN AI
                         </span>
                       </div>
                       <button
@@ -444,7 +444,7 @@ export function InboxMockup({
                 className="text-cyan-400 hover:text-cyan-300 font-mono font-medium flex items-center gap-1 group cursor-pointer"
               >
                 <span>Full Landscape 3D Viewport</span>
-                <span className="transition-transform duration-200 group-hover:translate-y-0.5">↓</span>
+                <span className="transition-transform duration-200 group-hover:translate-y-0.5">â†“</span>
               </a>
               <button
                 type="button"
@@ -452,7 +452,7 @@ export function InboxMockup({
                 className="text-white/70 hover:text-white font-mono font-medium flex items-center gap-1 cursor-pointer"
               >
                 <span>AI Consult Report</span>
-                <span>→</span>
+                <span>â†’</span>
               </button>
             </div>
           </div>
@@ -461,3 +461,4 @@ export function InboxMockup({
     </section>
   );
 }
+

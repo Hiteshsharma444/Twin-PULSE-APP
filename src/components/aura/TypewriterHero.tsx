@@ -88,14 +88,14 @@ export function TypewriterHero({ onTriggerCrisis, onOpenTelemetry }: TypewriterH
         </div>
       </motion.div>
 
-      {/* Pulse-Twin Omni AI Core Value Proposition */}
+      {/* Bio-TWIN ICU Core Value Proposition */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5, duration: 0.6 }}
         className="mt-6 text-white/60 max-w-xl text-base leading-[1.6]"
       >
-        Pulse-Twin Omni AI is the premier clinical digital twin &amp; ICU telemetry cockpit. It
+        Bio-TWIN ICU is the premier clinical digital twin &amp; ICU telemetry cockpit. It
         leverages multiorgan biophysical simulation, real-time arterial waveforms, and predictive
         Sepsis-3 intelligence into total clarity.
       </motion.div>
@@ -207,4 +207,5 @@ export function TypewriterHero({ onTriggerCrisis, onOpenTelemetry }: TypewriterH
     </section>
   );
 }
+
 

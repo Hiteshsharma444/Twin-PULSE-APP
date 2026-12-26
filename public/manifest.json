@@ -1,6 +1,6 @@
 ﻿{
   "id": "/",
-  "name": "Pulse-Twin Omni AI",
+  "name": "Bio-TWIN ICU",
   "short_name": "Bio-TWIN ICU",
   "description": "Interactive clinical digital twin and ICU telemetry prototype with sepsis risk scoring and What-If simulation.",
   "start_url": "/",
@@ -24,3 +24,4 @@
     }
   ]
 }
+

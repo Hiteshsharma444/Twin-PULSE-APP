@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { motion } from 'motion/react';
 import { SectionEyebrow } from './Primitives.js';
 
@@ -16,7 +16,7 @@ const CLINICAL_TRIAGE_GROUPS = [
     color: '#ffffff',
     subtitle: 'Vasoplegic Septic Shock',
     items: [
-      'Bed 04: Marcus Vance — MAP 58 mmHg (Target ≥ 65)',
+      'Bed 04: Marcus Vance â€” MAP 58 mmHg (Target â‰¥ 65)',
       'Action: Titrate Norepinephrine + 500 mL crystalloid bolus',
     ],
   },
@@ -26,7 +26,7 @@ const CLINICAL_TRIAGE_GROUPS = [
     color: '#e5e5e5',
     subtitle: 'Acute Renal Hypoperfusion',
     items: [
-      'Bed 02: Elena Rostova — Creatinine 2.4 mg/dL',
+      'Bed 02: Elena Rostova â€” Creatinine 2.4 mg/dL',
       'Action: Oliguria protocol evaluation & Renal Resistive Index',
     ],
   },
@@ -36,7 +36,7 @@ const CLINICAL_TRIAGE_GROUPS = [
     color: '#a3a3a3',
     subtitle: 'Gas Exchange & ARDS Risk',
     items: [
-      'Bed 08: Arthur Pendelton — PaO2/FiO2 ratio 188 (Moderate)',
+      'Bed 08: Arthur Pendelton â€” PaO2/FiO2 ratio 188 (Moderate)',
       'Action: Lung protective ventilation (6 mL/kg PBW, PEEP 10)',
     ],
   },
@@ -46,7 +46,7 @@ const CLINICAL_TRIAGE_GROUPS = [
     color: '#525252',
     subtitle: 'Resolved Microcirculatory Debt',
     items: [
-      'Bed 01: Rachel Kim — Lactate cleared from 4.2 to 1.1 mmol/L',
+      'Bed 01: Rachel Kim â€” Lactate cleared from 4.2 to 1.1 mmol/L',
       'Action: Weaning vasopressor infusion in progress',
     ],
   },
@@ -70,7 +70,7 @@ export function FeatureTriage() {
             in a single pass.
           </h2>
           <p className="mt-6 text-white/60 text-base leading-[1.6] max-w-md">
-            Pulse-Twin reads continuous ICU telemetry, arterial wave dynamics, and metabolic biomarkers
+            Bio-TWIN reads continuous ICU telemetry, arterial wave dynamics, and metabolic biomarkers
             to route clinicians straight to the high-yield interventions before irreversible tissue
             ischemia sets in.
           </p>
@@ -98,7 +98,7 @@ export function FeatureTriage() {
         >
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
             <span className="text-xs font-mono text-cyan-300 tracking-wider uppercase">
-              Today · 4 ICU Beds Triaged
+              Today Â· 4 ICU Beds Triaged
             </span>
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
           </div>
@@ -121,7 +121,7 @@ export function FeatureTriage() {
                     >
                       {group.category}
                     </span>
-                    <span className="text-[11px] text-white/40">· {group.subtitle}</span>
+                    <span className="text-[11px] text-white/40">Â· {group.subtitle}</span>
                   </div>
                   <span className="text-[11px] font-mono text-white/40 tabular-nums">
                     ({group.count})
@@ -143,3 +143,4 @@ export function FeatureTriage() {
     </section>
   );
 }
+

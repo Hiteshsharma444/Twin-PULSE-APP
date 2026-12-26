@@ -14,11 +14,11 @@ export function MacOSMenuBar() {
       className="h-10 bg-black/40 backdrop-blur-md border-t border-b border-white/10 relative z-20"
     >
       <div className="max-w-6xl mx-auto px-3 sm:px-6 h-full flex items-center gap-3 overflow-x-auto whitespace-nowrap justify-between text-xs">
-        {/* Left: Apple mark + Pulse-Twin Omni + Menu items */}
+        {/* Left: Apple mark + Bio-TWIN Omni + Menu items */}
         <div className="flex items-center gap-4 sm:gap-6">
           <div className="flex items-center gap-2">
             <AppleLogo className="w-3.5 h-3.5 text-white/90" />
-            <span className="font-bold text-white tracking-tight font-mono">Pulse-Twin Omni</span>
+            <span className="font-bold text-white tracking-tight font-mono">Bio-TWIN Omni</span>
           </div>
 
           <div className="flex items-center gap-3 sm:gap-4 shrink-0 text-white/70">
@@ -55,4 +55,5 @@ export function MacOSMenuBar() {
     </motion.div>
   );
 }
+
 

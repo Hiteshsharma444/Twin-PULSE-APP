@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { HeroBackgroundVideo } from './HeroBackgroundVideo.js';
 import { Navbar } from './Navbar.js';
 import { TypewriterHero } from './TypewriterHero.js';
@@ -191,7 +191,7 @@ export function AuraLanding({
           <div className="flex items-center gap-3">
             <LogoMark className="w-5 h-5 text-cyan-400" />
             <span>
-              © {new Date().getFullYear()} Pulse-Twin Omni AI • Surviving Sepsis Campaign Compliant
+              Â© {new Date().getFullYear()} Bio-TWIN ICU â€¢ Surviving Sepsis Campaign Compliant
             </span>
           </div>
 
@@ -222,3 +222,4 @@ export function AuraLanding({
     </div>
   );
 }
+
