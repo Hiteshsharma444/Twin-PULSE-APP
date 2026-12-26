@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 
 const CLINICAL_PLANS = [
   {
@@ -65,7 +65,7 @@ export function PricingSection() {
       {/* Editorial Watermark */}
       <div className="c3-watermark-container select-none pointer-events-none">
         <div className="c3-watermark-main">
-          <span className="c3-watermark-line-1">Twin-PULSE</span>
+          <span className="c3-watermark-line-1">Bio-TWIN ICU</span>
           <span className="c3-watermark-line-2">Revitalized</span>
         </div>
       </div>
@@ -132,3 +132,4 @@ export function PricingSection() {
     </section>
   );
 }
+
