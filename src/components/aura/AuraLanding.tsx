@@ -191,7 +191,7 @@ export function AuraLanding({
           <div className="flex items-center gap-3">
             <LogoMark className="w-5 h-5 text-cyan-400" />
             <span>
-              Â© {new Date().getFullYear()} Bio-TWIN ICU â€¢ Surviving Sepsis Campaign Compliant
+              © {new Date().getFullYear()} Bio-TWIN ICU • Surviving Sepsis Campaign Compliant
             </span>
           </div>
 

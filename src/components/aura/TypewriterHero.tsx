@@ -113,7 +113,7 @@ export function TypewriterHero({ onTriggerCrisis, onOpenTelemetry }: TypewriterH
           className="shadow-[0_0_24px_rgba(0,210,255,0.25)]"
         />
         <span className="text-xs text-white/40 font-mono">
-          Surviving Sepsis Campaign 2026 â€¢ Sepsis-3 &amp; SOFA Scoring Compliant
+          Surviving Sepsis Campaign 2026 • Sepsis-3 &amp; SOFA Scoring Compliant
         </span>
       </motion.div>
 

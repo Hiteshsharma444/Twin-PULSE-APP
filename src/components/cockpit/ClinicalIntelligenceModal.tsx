@@ -64,7 +64,7 @@ export const ClinicalIntelligenceModal: React.FC<ClinicalIntelligenceModalProps>
               <div className="font-bold text-sm text-slate-100 flex items-center gap-2">
                 <span>
                   {type === 'sepsis-analysis'
-                    ? 'GEMINI 3.8 FLASH â€¢ CLINICAL SEPSIS REASONING'
+                    ? 'GEMINI 3.8 FLASH • CLINICAL SEPSIS REASONING'
                     : type === 'simulation-critique'
                     ? 'AI COUNTERFACTUAL SIMULATION EVALUATION'
                     : 'ICU SBAR CLINICAL HANDOVER SCRIBE'}
@@ -73,7 +73,7 @@ export const ClinicalIntelligenceModal: React.FC<ClinicalIntelligenceModalProps>
                   {dataSourceLabel}
                 </span>
               </div>
-              <div className="text-[10px] text-slate-400">Patient: {patientName} â€¢ Surviving Sepsis 2021/2026 Core Protocols</div>
+              <div className="text-[10px] text-slate-400">Patient: {patientName} • Surviving Sepsis 2021/2026 Core Protocols</div>
             </div>
           </div>
 
@@ -350,7 +350,7 @@ export const ClinicalIntelligenceModal: React.FC<ClinicalIntelligenceModalProps>
         {/* Modal Footer */}
         <div className="px-5 py-3 bg-slate-900/90 border-t border-slate-800 flex items-center justify-between">
           <div className="text-[10px] text-slate-500">
-            Bio-TWIN ICU â€¢ Clinical Decision Support System (CDSS)
+            Bio-TWIN ICU • Clinical Decision Support System (CDSS)
           </div>
           <button
             type="button"

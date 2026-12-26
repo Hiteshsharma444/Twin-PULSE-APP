@@ -70,7 +70,7 @@ export const SepsisRiskPanel: React.FC<SepsisRiskPanelProps> = ({
                 OMNI-V2.6
               </span>
             </div>
-            <div className="text-[10px] text-slate-400">SIRS â€¢ Lactate Kinetics â€¢ Delta-SOFA Algorithm</div>
+            <div className="text-[10px] text-slate-400">SIRS • Lactate Kinetics • Delta-SOFA Algorithm</div>
           </div>
         </div>
 
