@@ -31,6 +31,7 @@ import {
   buildSimulationCritiqueFallback,
 } from './utils/clinicalFallbacks.js';
 import { PatientHeader } from './components/cockpit/PatientHeader.js';
+import { MobileAppShell } from './components/MobileAppShell.js';
 import { WaveformMonitor } from './components/telemetry/WaveformMonitor.js';
 import { DigitalTwin3D } from './components/digitaltwin/DigitalTwin3D.js';
 import { HolographicOrganViewport } from './components/digitaltwin/HolographicOrganViewport.js';
@@ -339,7 +340,23 @@ export default function App() {
 
   return (
     <>
-      <AuraLanding
+      <div className="block lg:hidden">
+        <MobileAppShell
+          patients={patients}
+          currentPatientId={currentPatientId}
+          onSelectPatient={setCurrentPatientId}
+          patient={currentPatient}
+          vitals={currentVitals}
+          labs={currentLabs}
+          scores={currentScores}
+          organs={currentOrgans}
+          onTriggerCrisis={handleTriggerCrisis}
+          onRequestAiSepsisAnalysis={handleRequestAiSepsisAnalysis}
+          isAiLoading={isAiLoading}
+        />
+      </div>
+      <div className="hidden lg:block">
+        <AuraLanding
         patients={patients}
         currentPatientId={currentPatientId}
         onSelectPatient={setCurrentPatientId}
@@ -356,6 +373,7 @@ export default function App() {
         onResetToBaseline={handleResetToBaseline}
         isAiLoading={isAiLoading}
       />
+      </div>
 
       {/* AI Clinical Reasoning & Simulation Evaluation Modal */}
       <ClinicalIntelligenceModal
