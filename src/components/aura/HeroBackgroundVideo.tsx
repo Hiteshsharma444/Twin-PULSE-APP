@@ -72,7 +72,7 @@ export function HeroBackgroundVideo() {
     <>
       {/* Left-oriented interactive background video layer */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <div className="absolute left-0 top-0 h-full w-full lg:w-[65%] origin-left lg:-rotate-5 transition-transform duration-700 ease-out">
+        <div className="absolute left-0 top-0 h-full w-full lg:w-[65%] origin-center lg:origin-left lg:-rotate-5 transition-transform duration-700 ease-out">
           <video
             ref={videoRef}
             autoPlay
@@ -80,7 +80,7 @@ export function HeroBackgroundVideo() {
             muted
             playsInline
             preload="auto"
-            className="w-full h-full object-cover object-left lg:object-left-bottom pointer-events-none"
+            className="w-full h-full object-cover object-center lg:object-left-bottom pointer-events-none"
             src={VIDEO_SRC}
           />
         </div>
