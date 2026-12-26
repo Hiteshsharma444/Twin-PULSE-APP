@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import {
   AlertCircle,
   TrendingUp,
@@ -70,7 +70,7 @@ export const SepsisRiskPanel: React.FC<SepsisRiskPanelProps> = ({
                 OMNI-V2.6
               </span>
             </div>
-            <div className="text-[10px] text-slate-400">SIRS • Lactate Kinetics • Delta-SOFA Algorithm</div>
+            <div className="text-[10px] text-slate-400">SIRS â€¢ Lactate Kinetics â€¢ Delta-SOFA Algorithm</div>
           </div>
         </div>
 
@@ -290,7 +290,7 @@ export const SepsisRiskPanel: React.FC<SepsisRiskPanelProps> = ({
         </div>
 
         <div className="h-44 w-full relative">
-          <svg viewBox="0 0 600 160" className="w-full h-full overflow-visible">
+          <svg viewBox="0 0 600 160" className="w-full h-full overflow-hidden">
             <defs>
               <linearGradient id="riskGradient" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="#ef4444" stopOpacity="0.4" />
@@ -371,3 +371,4 @@ export const SepsisRiskPanel: React.FC<SepsisRiskPanelProps> = ({
     </div>
   );
 };
+
