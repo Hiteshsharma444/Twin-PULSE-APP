@@ -104,7 +104,7 @@ export function InboxMockup({
             <span className="w-3 h-3 rounded-full bg-[#28c840] inline-block shadow-sm" />
           </div>
           <span className="text-xs text-white/50 font-medium font-mono">
-            Bio-TWIN Omni â€” Bed {patient.bedNumber}: {patient.name} ({scores.riskCategory.toUpperCase()} RISK)
+            Bio-TWIN Omni — Bed {patient.bedNumber}: {patient.name} ({scores.riskCategory.toUpperCase()} RISK)
           </span>
           <div className="flex items-center gap-2 text-xs font-mono text-cyan-400">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
@@ -113,9 +113,9 @@ export function InboxMockup({
         </div>
 
         {/* 12-Column ICU Cockpit Body */}
-        <div className="grid grid-cols-12 h-[580px]">
+        <div className="grid grid-cols-12 min-h-[580px] sm:h-[580px]">
           {/* Sidebar: Patient Bed Switcher & Organ Systems (col-span-3) */}
-          <div className="col-span-3 border-r border-white/10 bg-black/30 p-4 flex flex-col justify-between hidden sm:flex">
+          <div className="col-span-12 sm:col-span-3 border-b sm:border-b-0 sm:border-r border-white/10 bg-black/30 p-3 sm:p-4 flex flex-col justify-between">
             <div>
               {/* AI Sepsis Consult Action Button */}
               <button
@@ -444,7 +444,7 @@ export function InboxMockup({
                 className="text-cyan-400 hover:text-cyan-300 font-mono font-medium flex items-center gap-1 group cursor-pointer"
               >
                 <span>Full Landscape 3D Viewport</span>
-                <span className="transition-transform duration-200 group-hover:translate-y-0.5">â†“</span>
+                <span className="transition-transform duration-200 group-hover:translate-y-0.5">↓</span>
               </a>
               <button
                 type="button"
@@ -452,7 +452,7 @@ export function InboxMockup({
                 className="text-white/70 hover:text-white font-mono font-medium flex items-center gap-1 cursor-pointer"
               >
                 <span>AI Consult Report</span>
-                <span>â†’</span>
+                <span>→</span>
               </button>
             </div>
           </div>
