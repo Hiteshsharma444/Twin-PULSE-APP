@@ -11,7 +11,7 @@ import type { PatientTwinState } from '../data/mockPatients.js';
 import { PatientHeader } from './cockpit/PatientHeader.js';
 import { WaveformMonitor } from './telemetry/WaveformMonitor.js';
 import { DigitalTwin3D } from './digitaltwin/DigitalTwin3D.js';
-import { SepsisRiskPanel } from './cds/SepsisRiskPanel.js';
+import { SepsisRiskPanel } from './cockpit/SepsisRiskPanel.js';
 import { Sparkles, Activity, Heart, Droplets } from 'lucide-react';
 
 interface MobileAppShellProps {
