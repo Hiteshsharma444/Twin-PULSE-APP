@@ -148,11 +148,7 @@ export const MobileAppShell: React.FC<MobileAppShellProps> = ({
               3D Digital Twin — {patient.bedNumber}
             </h2>
             <div className="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden min-h-[420px]">
-              <DigitalTwin3D
-                organs={organs}
-                selectedOrganId={selectedOrganId}
-                onSelectOrgan={setSelectedOrganId}
-              />
+              <DigitalTwin3D vitals={vitals} organs={organs} selectedOrganId={selectedOrganId} onSelectOrgan={setSelectedOrganId} />
             </div>
           </div>
         )}
@@ -168,7 +164,7 @@ export const MobileAppShell: React.FC<MobileAppShellProps> = ({
               <Sparkles className="w-4 h-4" />
               {isAiLoading ? 'Analyzing Telemetry...' : 'Run AI Sepsis Consult'}
             </button>
-            <SepsisRiskPanel scores={scores} labs={labs} />
+            <SepsisRiskPanel scores={scores} vitals={vitals} labs={labs} historyTimeline={[]} onRequestAiConsult={onRequestAiSepsisAnalysis} isAiLoading={isAiLoading} />
           </div>
         )}
       </main>
