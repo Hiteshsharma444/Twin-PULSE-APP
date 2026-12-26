@@ -341,19 +341,7 @@ export default function App() {
   return (
     <>
       <div className="block lg:hidden">
-        <MobileAppShell
-          patients={patients}
-          currentPatientId={currentPatientId}
-          onSelectPatient={setCurrentPatientId}
-          patient={currentPatient}
-          vitals={currentVitals}
-          labs={currentLabs}
-          scores={currentScores}
-          organs={currentOrgans}
-          onTriggerCrisis={handleTriggerCrisis}
-          onRequestAiSepsisAnalysis={handleRequestAiSepsisAnalysis}
-          isAiLoading={isAiLoading}
-        />
+        <MobileAppShell patients={patients} currentPatientId={currentPatientId} onSelectPatient={setCurrentPatientId} patient={currentPatient} vitals={currentVitals} labs={currentLabs} scores={currentScores} organs={currentOrgans} currentInterventions={currentInterventions} onTriggerCrisis={handleTriggerCrisis} onRequestAiSepsisAnalysis={handleRequestAiSepsisAnalysis} onRequestSimulationCritique={handleRequestSimulationCritique} onApplySimulation={handleApplySimulation} onResetToBaseline={handleResetToBaseline} isAiLoading={isAiLoading} />
       </div>
       <div className="hidden lg:block">
         <AuraLanding

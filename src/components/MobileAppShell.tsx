@@ -6,11 +6,14 @@ import type {
   LabValues,
   ClinicalScores,
   OrganTwinStatus,
+  InterventionsState,
 } from '../types/clinical.js';
 import type { PatientTwinState } from '../data/mockPatients.js';
 import { PatientHeader } from './cockpit/PatientHeader.js';
 import { WaveformMonitor } from './telemetry/WaveformMonitor.js';
 import { DigitalTwin3D } from './digitaltwin/DigitalTwin3D.js';
+import { HolographicOrganViewport } from './digitaltwin/HolographicOrganViewport.js';
+import { WhatIfSimulator } from './simulator/WhatIfSimulator.js';
 import { SepsisRiskPanel } from './cockpit/SepsisRiskPanel.js';
 import { Sparkles, Activity, Heart, Droplets } from 'lucide-react';
 
@@ -23,8 +26,20 @@ interface MobileAppShellProps {
   labs: LabValues;
   scores: ClinicalScores;
   organs: OrganTwinStatus[];
+  currentInterventions: InterventionsState;
   onTriggerCrisis: (crisisType: 'crash' | 'fluid-challenge' | 'antibiotic' | 'normalize') => void;
   onRequestAiSepsisAnalysis: () => void;
+  onRequestSimulationCritique: (
+    simulatedVitals: TelemetryVitals,
+    simulatedLabs: LabValues,
+    appliedInterventions: InterventionsState
+  ) => void;
+  onApplySimulation: (
+    newVitals: TelemetryVitals,
+    newLabs: LabValues,
+    appliedInterventions: InterventionsState
+  ) => void;
+  onResetToBaseline: () => void;
   isAiLoading: boolean;
 }
 
@@ -37,15 +52,21 @@ export const MobileAppShell: React.FC<MobileAppShellProps> = ({
   labs,
   scores,
   organs,
+  currentInterventions,
   onTriggerCrisis,
   onRequestAiSepsisAnalysis,
+  onRequestSimulationCritique,
+  onApplySimulation,
+  onResetToBaseline,
   isAiLoading,
 }) => {
   const [activeTab, setActiveTab] = useState<AppTab>('beds');
   const [selectedOrganId, setSelectedOrganId] = useState<string | null>(null);
+  const [twinView, setTwinView] = useState<'hologram' | 'procedural'>('hologram');
 
   return (
     <div className="fixed inset-0 flex flex-col bg-[#06090f] text-slate-100 overflow-hidden select-none">
+      {/* Top Native App Bar */}
       <header className="shrink-0 h-14 px-4 flex items-center justify-between bg-[#090d16]/95 border-b border-white/10 backdrop-blur-xl">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
@@ -56,6 +77,7 @@ export const MobileAppShell: React.FC<MobileAppShellProps> = ({
         </span>
       </header>
 
+      {/* Scrollable App Body */}
       <main className="flex-1 overflow-y-auto overscroll-contain p-4 pb-24 space-y-4">
         {activeTab === 'beds' && (
           <div className="space-y-3">
@@ -144,12 +166,72 @@ export const MobileAppShell: React.FC<MobileAppShellProps> = ({
 
         {activeTab === 'twin' && (
           <div className="space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              3D Digital Twin — {patient.bedNumber}
-            </h2>
-            <div className="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden min-h-[420px]">
-              <DigitalTwin3D vitals={vitals} organs={organs} selectedOrganId={selectedOrganId} onSelectOrgan={setSelectedOrganId} />
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                3D Twin — {patient.bedNumber}
+              </h2>
+              <div className="flex bg-slate-900/90 border border-white/10 rounded-lg p-0.5 text-[11px]">
+                <button
+                  type="button"
+                  onClick={() => setTwinView('hologram')}
+                  className={`px-2.5 py-1 rounded-md font-medium transition-all ${
+                    twinView === 'hologram' ? 'bg-cyan-500 text-slate-950' : 'text-slate-400'
+                  }`}
+                >
+                  3D Models
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTwinView('procedural')}
+                  className={`px-2.5 py-1 rounded-md font-medium transition-all ${
+                    twinView === 'procedural' ? 'bg-cyan-500 text-slate-950' : 'text-slate-400'
+                  }`}
+                >
+                  Bio-Mesh
+                </button>
+              </div>
             </div>
+
+            {twinView === 'hologram' ? (
+              <div className="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden min-h-[460px]">
+                <HolographicOrganViewport
+                  patient={patient}
+                  vitals={vitals}
+                  labs={labs}
+                  scores={scores}
+                  organs={organs}
+                  selectedOrganId={selectedOrganId}
+                  onSelectOrgan={setSelectedOrganId}
+                />
+              </div>
+            ) : (
+              <div className="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden min-h-[420px]">
+                <DigitalTwin3D
+                  vitals={vitals}
+                  organs={organs}
+                  selectedOrganId={selectedOrganId}
+                  onSelectOrgan={setSelectedOrganId}
+                />
+              </div>
+            )}
+          </div>
+        )}
+
+        {activeTab === 'infuse' && (
+          <div className="space-y-3">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Dosage & Infusion Simulator — {patient.bedNumber}
+            </h2>
+            <WhatIfSimulator
+              patient={patient}
+              vitals={vitals}
+              labs={labs}
+              currentInterventions={currentInterventions}
+              onApplyInterventionsToTwin={onApplySimulation}
+              onResetToBaseline={onResetToBaseline}
+              onRequestSimulationAiCritique={onRequestSimulationCritique}
+              isAiCritiqueLoading={isAiLoading}
+            />
           </div>
         )}
 
@@ -164,7 +246,14 @@ export const MobileAppShell: React.FC<MobileAppShellProps> = ({
               <Sparkles className="w-4 h-4" />
               {isAiLoading ? 'Analyzing Telemetry...' : 'Run AI Sepsis Consult'}
             </button>
-            <SepsisRiskPanel scores={scores} vitals={vitals} labs={labs} historyTimeline={[]} onRequestAiConsult={onRequestAiSepsisAnalysis} isAiLoading={isAiLoading} />
+            <SepsisRiskPanel
+              scores={scores}
+              vitals={vitals}
+              labs={labs}
+              historyTimeline={[]}
+              onRequestAiConsult={onRequestAiSepsisAnalysis}
+              isAiLoading={isAiLoading}
+            />
           </div>
         )}
       </main>

@@ -1,7 +1,7 @@
 ﻿import React from 'react';
-import { BedDouble, Activity, Box, Sparkles } from 'lucide-react';
+import { BedDouble, Activity, Box, Syringe, Sparkles } from 'lucide-react';
 
-export type AppTab = 'beds' | 'monitor' | 'twin' | 'ai';
+export type AppTab = 'beds' | 'monitor' | 'twin' | 'infuse' | 'ai';
 
 interface AppBottomNavProps {
   activeTab: AppTab;
@@ -10,14 +10,15 @@ interface AppBottomNavProps {
 
 export const AppBottomNav: React.FC<AppBottomNavProps> = ({ activeTab, onChangeTab }) => {
   const tabs: { id: AppTab; label: string; icon: React.ElementType }[] = [
-    { id: 'beds', label: 'ICU Beds', icon: BedDouble },
+    { id: 'beds', label: 'Beds', icon: BedDouble },
     { id: 'monitor', label: 'Monitor', icon: Activity },
     { id: 'twin', label: '3D Twin', icon: Box },
+    { id: 'infuse', label: 'Infuse', icon: Syringe },
     { id: 'ai', label: 'AI Risk', icon: Sparkles },
   ];
 
   return (
-    <nav className="fixed bottom-0 inset-x-0 z-50 bg-[#090d16]/95 backdrop-blur-xl border-t border-white/10 px-2 pb-[env(safe-area-inset-bottom)]">
+    <nav className="fixed bottom-0 inset-x-0 z-50 bg-[#090d16]/95 backdrop-blur-xl border-t border-white/10 px-1 pb-[env(safe-area-inset-bottom)]">
       <div className="flex items-center justify-around h-16 max-w-lg mx-auto">
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -32,7 +33,7 @@ export const AppBottomNav: React.FC<AppBottomNavProps> = ({ activeTab, onChangeT
               }`}
             >
               <Icon className={`w-5 h-5 ${isActive ? 'scale-110' : ''} transition-transform`} />
-              <span className="text-[11px] font-medium tracking-wide">{tab.label}</span>
+              <span className="text-[10px] font-medium tracking-wide">{tab.label}</span>
             </button>
           );
         })}
