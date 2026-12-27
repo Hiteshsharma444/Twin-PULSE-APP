@@ -59,9 +59,9 @@ export const HolographicOrganViewport: React.FC<HolographicOrganViewportProps> =
 
   // Sketchfab Embed URLs with clean embed parameters
   const heartEmbedUrl =
-    'https://sketchfab.com/models/1582359649694207a2ad6bd0ebd0606a/embed?autostart=0&internal=1&tracking=0&ui_infos=0&ui_watermark_link=0&ui_watermark=0&ui_hint=0&ui_theme=dark&preload=0&transparent=1';
+    'https://sketchfab.com/models/1582359649694207a2ad6bd0ebd0606a/embed?autostart=1&internal=1&tracking=0&ui_infos=0&ui_watermark_link=0&ui_watermark=0&ui_hint=0&ui_theme=dark&preload=0&transparent=1';
   const lungsEmbedUrl =
-    'https://sketchfab.com/models/b11586862e4c4b28af6289aeea104d9c/embed?autostart=0&internal=1&tracking=0&ui_infos=0&ui_watermark_link=0&ui_watermark=0&ui_hint=0&ui_theme=dark&preload=0&transparent=1';
+    'https://sketchfab.com/models/b11586862e4c4b28af6289aeea104d9c/embed?autostart=1&internal=1&tracking=0&ui_infos=0&ui_watermark_link=0&ui_watermark=0&ui_hint=0&ui_theme=dark&preload=0&transparent=1';
 
   // Heartbeat pulse flash effect synchronized with patient's HR
   useEffect(() => {
