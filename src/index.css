@@ -376,14 +376,32 @@ html, body, #root {
 }
 
 /* PERF-OPT-BEGIN */
+/* Heavy blur / glow compositing off */
 [class*="backdrop-blur"] {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+[class*="pointer-events-none"][class*="blur-"] {
+  display: none !important;
+}
+/* Continuous decorative animations off (CPU/GPU load kaafi kam hoga) */
+.animate-pulse,
+.animate-ping,
+.animate-bounce {
+  animation: none !important;
+}
+/* Live waveform canvas ko alag GPU layer do */
+canvas {
+  transform: translateZ(0);
+}
+/* Mobile aur touch screens par extra laggy layers band */
+@media (max-width: 768px), (pointer: coarse) {
+  .scanline,
+  [class*="scanline"] {
+    display: none !important;
+  }
+  iframe {
+    will-change: auto !important;
   }
 }
 /* PERF-OPT-END */
