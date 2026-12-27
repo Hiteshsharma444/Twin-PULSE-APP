@@ -1,3 +1,4 @@
+﻿import { PulseTrailBackground } from './components/PulseTrailBackground';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   Activity,
@@ -101,7 +102,7 @@ export default function App() {
         prev.map((p) => {
           if (p.profile.id !== currentPatientId) return p;
 
-          // Subtle physiological drift ±1 bpm, ±1 mmHg
+          // Subtle physiological drift Â±1 bpm, Â±1 mmHg
           const hrJitter = (Math.random() - 0.5) * 1.5;
           const bpJitter = (Math.random() - 0.5) * 1.5;
 
@@ -341,9 +342,11 @@ export default function App() {
   return (
     <>
       <div className="block lg:hidden">
+      <PulseTrailBackground />
         <MobileAppShell patients={patients} currentPatientId={currentPatientId} onSelectPatient={setCurrentPatientId} patient={currentPatient} vitals={currentVitals} labs={currentLabs} scores={currentScores} organs={currentOrgans} currentInterventions={currentInterventions} onTriggerCrisis={handleTriggerCrisis} onRequestAiSepsisAnalysis={handleRequestAiSepsisAnalysis} onRequestSimulationCritique={handleRequestSimulationCritique} onApplySimulation={handleApplySimulation} onResetToBaseline={handleResetToBaseline} isAiLoading={isAiLoading} />
       </div>
       <div className="hidden lg:block">
+      <PulseTrailBackground />
         <AuraLanding
         patients={patients}
         currentPatientId={currentPatientId}
@@ -376,3 +379,4 @@ export default function App() {
     </>
   );
 }
+
