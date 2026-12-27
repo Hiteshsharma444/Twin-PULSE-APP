@@ -3,12 +3,6 @@
   "name": "Bio-TWIN ICU Clinical Digital Twin",
   "icons": [
     {
-      "src": "/logo.svg",
-      "type": "image/svg+xml",
-      "sizes": "any",
-      "purpose": "any maskable"
-    },
-    {
       "src": "/icon-192.png",
       "type": "image/png",
       "sizes": "192x192",
@@ -22,8 +16,8 @@
     }
   ],
   "start_url": "/",
-  "background_color": "#090d16",
-  "theme_color": "#090d16",
+  "background_color": "#05070b",
+  "theme_color": "#05070b",
   "display": "standalone",
   "orientation": "portrait"
 }
