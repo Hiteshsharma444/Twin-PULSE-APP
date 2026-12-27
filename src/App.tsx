@@ -1,5 +1,4 @@
-﻿import { ClinicalCockpitBar } from './components/ClinicalCockpitBar';
-import { PulseTrailBackground } from './components/PulseTrailBackground';
+﻿import { PulseTrailBackground } from './components/PulseTrailBackground';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   Activity,
@@ -344,7 +343,6 @@ export default function App() {
     <>
       <div className="block lg:hidden">
       <PulseTrailBackground />
-      <ClinicalCockpitBar />
         <MobileAppShell patients={patients} currentPatientId={currentPatientId} onSelectPatient={setCurrentPatientId} patient={currentPatient} vitals={currentVitals} labs={currentLabs} scores={currentScores} organs={currentOrgans} currentInterventions={currentInterventions} onTriggerCrisis={handleTriggerCrisis} onRequestAiSepsisAnalysis={handleRequestAiSepsisAnalysis} onRequestSimulationCritique={handleRequestSimulationCritique} onApplySimulation={handleApplySimulation} onResetToBaseline={handleResetToBaseline} isAiLoading={isAiLoading} />
       </div>
       <div className="hidden lg:block">
@@ -380,5 +378,6 @@ export default function App() {
     </>
   );
 }
+
 
 
