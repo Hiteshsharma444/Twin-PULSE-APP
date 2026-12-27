@@ -35,7 +35,7 @@ export const PulseTrailBackground: React.FC = () => {
       ctx.clearRect(0, 0, width, height);
 
       // Faint clinical grid lines
-      ctx.strokeStyle = 'rgba(34, 211, 238, 0.035)';
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.07)';
       ctx.lineWidth = 1;
       const gridSize = 48;
       for (let x = 0; x < width; x += gridSize) {
@@ -53,9 +53,9 @@ export const PulseTrailBackground: React.FC = () => {
 
       // 3 sleek horizontal telemetry lines
       const lines = [
-        { y: height * 0.28, amp: 26, speed: 0.22, color: 'rgba(34, 211, 238, 0.14)', freq: 0.0028 },
-        { y: height * 0.55, amp: 34, speed: 0.16, color: 'rgba(16, 185, 129, 0.12)', freq: 0.0022 },
-        { y: height * 0.80, amp: 22, speed: 0.26, color: 'rgba(56, 189, 248, 0.11)', freq: 0.0032 },
+        { y: height * 0.28, amp: 26, speed: 0.22, color: 'rgba(34, 211, 238, 0.32)', freq: 0.0028 },
+        { y: height * 0.55, amp: 34, speed: 0.16, color: 'rgba(16, 185, 129, 0.28)', freq: 0.0022 },
+        { y: height * 0.80, amp: 22, speed: 0.26, color: 'rgba(56, 189, 248, 0.25)', freq: 0.0032 },
       ];
 
       lines.forEach((line, idx) => {
@@ -86,8 +86,9 @@ export const PulseTrailBackground: React.FC = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 z-0 pointer-events-none select-none"
+      className="fixed inset-0 z-[1] pointer-events-none select-none"
       aria-hidden="true"
     />
   );
 };
+
