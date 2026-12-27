@@ -2,19 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#090d16" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070b" />
+
+    <!-- Android / Chrome Standalone -->
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- iOS Safari Standalone (hides Safari address bar) -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Bio-TWIN" />
+
     <title>Bio-TWIN ICU - Clinical Digital Twin & ICU Telemetry Cockpit</title>
     <meta name="description" content="Futuristic clinical digital twin and ICU telemetry cockpit featuring predictive sepsis risk scoring, real-time 3D cardiopulmonary embeds, and counterfactual treatment simulations." />
     <meta property="og:title" content="Bio-TWIN ICU - Clinical Digital Twin & ICU Telemetry Cockpit" />
     <meta property="og:description" content="Futuristic clinical digital twin and ICU telemetry cockpit featuring predictive sepsis risk scoring, real-time 3D cardiopulmonary embeds, and counterfactual treatment simulations." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="manifest" href="/manifest.json?v=3" />
-    <link rel="icon" type="image/png" href="/icon-192.png?v=3" />
-    <link rel="apple-touch-icon" href="/icon-192.png?v=3" />
+
+    <link rel="manifest" href="/manifest.json?v=4" />
+    <link rel="icon" type="image/png" href="/icon-192.png?v=4" />
+    <link rel="apple-touch-icon" href="/icon-192.png?v=4" />
   </head>
-  <body>
+  <body style="background-color:#05070b; margin:0;">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <script>
@@ -24,6 +34,3 @@
     </script>
   </body>
 </html>
-
-
-
