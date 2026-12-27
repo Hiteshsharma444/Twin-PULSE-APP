@@ -1,4 +1,5 @@
-﻿import { PulseTrailBackground } from './components/PulseTrailBackground';
+﻿import { BootSplash } from './components/BootSplash';
+import { PulseTrailBackground } from './components/PulseTrailBackground';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   Activity,
@@ -342,6 +343,7 @@ export default function App() {
   return (
     <>
       <div className="block lg:hidden">
+      <BootSplash />
       <PulseTrailBackground />
         <MobileAppShell patients={patients} currentPatientId={currentPatientId} onSelectPatient={setCurrentPatientId} patient={currentPatient} vitals={currentVitals} labs={currentLabs} scores={currentScores} organs={currentOrgans} currentInterventions={currentInterventions} onTriggerCrisis={handleTriggerCrisis} onRequestAiSepsisAnalysis={handleRequestAiSepsisAnalysis} onRequestSimulationCritique={handleRequestSimulationCritique} onApplySimulation={handleApplySimulation} onResetToBaseline={handleResetToBaseline} isAiLoading={isAiLoading} />
       </div>
@@ -378,6 +380,7 @@ export default function App() {
     </>
   );
 }
+
 
 
 
