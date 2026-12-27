@@ -1,10 +1,5 @@
 ﻿import React, { useEffect, useRef } from 'react';
 
-interface Point {
-  x: number;
-  y: number;
-}
-
 export const PulseTrailBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -24,54 +19,59 @@ export const PulseTrailBackground: React.FC = () => {
     };
     window.addEventListener('resize', handleResize);
 
-    const trailLength = 55;
-    const trail: Point[] = [];
-    let angle = Math.random() * Math.PI * 2;
-    let x = width * 0.5;
-    let y = height * 0.5;
-    const speed = 1.4;
+    // Subtle ECG-style heartbeat spike helper
+    const ecgOffset = (t: number) => {
+      const p = t % 1;
+      if (p > 0.42 && p < 0.45) return -0.15;
+      if (p > 0.45 && p < 0.48) return 0.9;   // sharp R-peak
+      if (p > 0.48 && p < 0.51) return -0.35; // S-dip
+      if (p > 0.55 && p < 0.62) return Math.sin(((p - 0.55) / 0.07) * Math.PI) * 0.22; // T-wave
+      return 0;
+    };
+
+    let time = 0;
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      angle += (Math.random() - 0.5) * 0.12;
-      x += Math.cos(angle) * speed;
-      y += Math.sin(angle) * speed;
-
-      if (x < -20) x = width + 20;
-      if (x > width + 20) x = -20;
-      if (y < -20) y = height + 20;
-      if (y > height + 20) y = -20;
-
-      trail.push({ x, y });
-      if (trail.length > trailLength) trail.shift();
-
-      for (let i = 1; i < trail.length; i++) {
-        const p0 = trail[i - 1];
-        const p1 = trail[i];
-        if (Math.hypot(p1.x - p0.x, p1.y - p0.y) > 100) continue;
-
-        const progress = i / trail.length;
+      // Faint clinical grid lines
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.035)';
+      ctx.lineWidth = 1;
+      const gridSize = 48;
+      for (let x = 0; x < width; x += gridSize) {
         ctx.beginPath();
-        ctx.moveTo(p0.x, p0.y);
-        ctx.lineTo(p1.x, p1.y);
-        ctx.strokeStyle = `rgba(34, 211, 238, ${progress * 0.40})`;
-        ctx.lineWidth = progress * 3.2;
-        ctx.lineCap = 'round';
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < height; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
         ctx.stroke();
       }
 
-      if (trail.length > 0) {
-        const head = trail[trail.length - 1];
-        ctx.beginPath();
-        ctx.arc(head.x, head.y, 3, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(34, 211, 238, 0.65)';
-        ctx.shadowColor = '#22d3ee';
-        ctx.shadowBlur = 12;
-        ctx.fill();
-        ctx.shadowBlur = 0;
-      }
+      // 3 sleek horizontal telemetry lines
+      const lines = [
+        { y: height * 0.28, amp: 26, speed: 0.22, color: 'rgba(34, 211, 238, 0.14)', freq: 0.0028 },
+        { y: height * 0.55, amp: 34, speed: 0.16, color: 'rgba(16, 185, 129, 0.12)', freq: 0.0022 },
+        { y: height * 0.80, amp: 22, speed: 0.26, color: 'rgba(56, 189, 248, 0.11)', freq: 0.0032 },
+      ];
 
+      lines.forEach((line, idx) => {
+        ctx.beginPath();
+        ctx.strokeStyle = line.color;
+        ctx.lineWidth = 1.6;
+        for (let x = 0; x <= width; x += 3) {
+          const phase = x * line.freq - time * line.speed + idx * 0.35;
+          const yOffset = ecgOffset(phase) * line.amp;
+          if (x === 0) ctx.moveTo(x, line.y - yOffset);
+          else ctx.lineTo(x, line.y - yOffset);
+        }
+        ctx.stroke();
+      });
+
+      time += 0.012;
       animationFrameId = requestAnimationFrame(render);
     };
 
@@ -86,9 +86,8 @@ export const PulseTrailBackground: React.FC = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 z-[1] pointer-events-none select-none"
+      className="fixed inset-0 z-0 pointer-events-none select-none"
       aria-hidden="true"
     />
   );
 };
-
