@@ -65,7 +65,7 @@ export const DigitalTwin3D: React.FC<DigitalTwin3DProps> = ({
       powerPreference: 'high-performance',
     });
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(isHeadless ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(isHeadless ? 1 : Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.setClearColor(0x030712, 0.95);
     container.appendChild(renderer.domElement);
 

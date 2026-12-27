@@ -39,7 +39,7 @@ export const WaveformMonitor: React.FC<WaveformMonitorProps> = ({ vitals, alarmA
     // Resize handler
     const updateCanvasDimensions = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       canvas.width = rect.width * dpr;
       canvas.height = rect.height * dpr;
       ctx.scale(dpr, dpr);

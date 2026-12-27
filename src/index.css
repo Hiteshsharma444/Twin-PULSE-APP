@@ -356,3 +356,34 @@ html, body, #root {
 }
 
 html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; user-select: none; }
+
+/* Ensure smooth mouse-wheel scrolling on desktop/laptop */
+html, body, #root {
+  height: auto !important;
+  min-height: 100%;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Local & Production Desktop Scroll Fix */
+html, body, #root {
+  height: auto !important;
+  min-height: 100vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scroll-behavior: smooth;
+}
+
+/* PERF-OPT-BEGIN */
+[class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* PERF-OPT-END */
