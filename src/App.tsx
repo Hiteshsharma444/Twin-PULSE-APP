@@ -346,7 +346,6 @@ export default function App() {
         <MobileAppShell patients={patients} currentPatientId={currentPatientId} onSelectPatient={setCurrentPatientId} patient={currentPatient} vitals={currentVitals} labs={currentLabs} scores={currentScores} organs={currentOrgans} currentInterventions={currentInterventions} onTriggerCrisis={handleTriggerCrisis} onRequestAiSepsisAnalysis={handleRequestAiSepsisAnalysis} onRequestSimulationCritique={handleRequestSimulationCritique} onApplySimulation={handleApplySimulation} onResetToBaseline={handleResetToBaseline} isAiLoading={isAiLoading} />
       </div>
       <div className="hidden lg:block">
-      <PulseTrailBackground />
         <AuraLanding
         patients={patients}
         currentPatientId={currentPatientId}

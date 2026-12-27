@@ -55,7 +55,7 @@ export const PulseTrailBackground: React.FC = () => {
         ctx.beginPath();
         ctx.moveTo(p0.x, p0.y);
         ctx.lineTo(p1.x, p1.y);
-        ctx.strokeStyle = `rgba(34, 211, 238, ${progress * 0.18})`;
+        ctx.strokeStyle = `rgba(34, 211, 238, ${progress * 0.40})`;
         ctx.lineWidth = progress * 3.2;
         ctx.lineCap = 'round';
         ctx.stroke();
@@ -65,7 +65,7 @@ export const PulseTrailBackground: React.FC = () => {
         const head = trail[trail.length - 1];
         ctx.beginPath();
         ctx.arc(head.x, head.y, 3, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(34, 211, 238, 0.35)';
+        ctx.fillStyle = 'rgba(34, 211, 238, 0.65)';
         ctx.shadowColor = '#22d3ee';
         ctx.shadowBlur = 12;
         ctx.fill();
@@ -86,8 +86,9 @@ export const PulseTrailBackground: React.FC = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 z-0 pointer-events-none select-none"
+      className="fixed inset-0 z-[1] pointer-events-none select-none"
       aria-hidden="true"
     />
   );
 };
+
