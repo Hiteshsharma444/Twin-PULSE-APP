@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'bio-twin-icu-v1';
+﻿const CACHE_NAME = 'bio-twin-icu-v2';
 
 // Install: core shell ko cache karo
 self.addEventListener('install', (event) => {
@@ -36,3 +36,4 @@ self.addEventListener('fetch', (event) => {
       )
   );
 });
+
